@@ -72,3 +72,32 @@ def filtrar_productos(productos, categoria=None, precio_max=None, solo_disponibl
         if ( categoria == None or categoria == x['category']) and ( precio_max == None or precio_max > x['price']) and ( solo_disponibles == False or x['stock'] > 0):
             resultado.append(x)
     return resultado   
+
+def calcular_estadisticas(productos):
+
+    total = len(productos)
+    suma = 0
+    stock = 0
+    precio_medio = 0
+    mas_caro = None
+    por_categoria = {} 
+
+    if total != 0:
+        max = productos[0]
+    
+    for x in productos:
+        suma += x["price"]
+        stock += x["stock"]
+        if ( max["price"] < x["price"]):
+            mas_caro = x
+        categoria = x["category"]
+        por_categoria[categoria] = por_categoria.get(categoria, 0) + 1
+    
+    precio_medio = suma / total
+    res = {
+        "total" : total,
+        "precio_medio" : precio_medio,
+        "stock" : stock,
+        "mas_caro" : max,
+    }
+    return res

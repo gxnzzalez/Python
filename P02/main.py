@@ -16,8 +16,8 @@ lista = f.obtener_productos() #usando la API
 
 #Ejercicio filtros
 
-filtrado = f.filtrar_productos(lista, None, None, True)
-f.mostrar_productos(filtrado)
+# filtrado = f.filtrar_productos(lista, None, None, True)
+# f.mostrar_productos(filtrado)
 
 #EJERCICIO MENU INTENTO
 # categoria = input("Categoria del producto(beauty, fragances):")
@@ -26,3 +26,8 @@ f.mostrar_productos(filtrado)
 # filtrar = f.filtrar_productos(lista, categoria, maximo, disponibilidad)
 # f.mostrar_productos(filtrar)
 
+#Ejercicios estadistica
+estadisticas = f.calcular_estadisticas(lista)
+print(estadisticas)
+
+#
