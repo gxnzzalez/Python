@@ -83,21 +83,80 @@ def calcular_estadisticas(productos):
     por_categoria = {} 
 
     if total != 0:
-        max = productos[0]
+        mas_caro = productos[0]
+        for x in productos:
+            suma += x["price"]
+            stock += x["stock"]
+            if ( mas_caro["price"] < x["price"]):
+                mas_caro = x
+            categoria = x["category"]
+            por_categoria[categoria] = por_categoria.get(categoria, 0) + 1
     
-    for x in productos:
-        suma += x["price"]
-        stock += x["stock"]
-        if ( max["price"] < x["price"]):
-            mas_caro = x
-        categoria = x["category"]
-        por_categoria[categoria] = por_categoria.get(categoria, 0) + 1
-    
-    precio_medio = suma / total
+        precio_medio = suma / total
+
     res = {
         "total" : total,
         "precio_medio" : precio_medio,
         "stock" : stock,
-        "mas_caro" : max,
+        "mas_caro" : mas_caro,
+        "por_categoria" : por_categoria,
     }
     return res
+
+def analizar_reviews(producto):
+    lreviews = producto.get("reviews", [])
+    nreviews = len(lreviews)
+
+    res = {"num_reviews": nreviews,
+                "media_reviews": None,
+                "positivas": 0,
+            }
+    if nreviews != 0:
+        suma = 0
+        positivas = 0
+        for review in lreviews:
+            suma += review["rating"]
+            if review["rating"] >=4:
+                positivas += 1
+            
+        media = round(suma / nreviews, 2)
+            
+        res = {"num_reviews": nreviews,
+                "media_reviews": media,
+                "positivas": positivas,
+            }
+    return res
+
+
+def generar_alertas(productos, umbral=5):
+
+    alertas = []
+    for prod in productos:
+        stock = prod["stock"]
+        if stock == 0:
+            alerta = {
+                "id_producto": prod['id'],
+                "titulo": prod['title'],
+                "tipo": "AGOTADO",
+                "mensaje": "Sin unidades disponibles",
+            }
+            alertas.append(alerta)
+        elif stock <= umbral:
+            alerta = {
+                "id_producto": prod['id'],
+                "titulo": prod['title'],
+                "tipo": "STOCK_BAJO",
+                "mensaje": f"Quedan {stock} unidades",
+            }
+            alertas.append(alerta)
+
+        if prod["rating"] < 3.0:
+            alerta = {
+                "id_producto": prod['id'],
+                "titulo": prod['title'],
+                "tipo": "VALORACION_BAJA",
+                "mensaje": f"Valoracion {prod["rating"]} baja",
+            }
+            alertas.append(alerta)
+            
+    return alertas

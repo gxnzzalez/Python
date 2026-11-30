@@ -27,7 +27,13 @@ lista = f.obtener_productos() #usando la API
 # f.mostrar_productos(filtrar)
 
 #Ejercicios estadistica
-estadisticas = f.calcular_estadisticas(lista)
-print(estadisticas)
+# estadisticas = f.calcular_estadisticas(lista)
+# print(estadisticas)
 
-#
+#Reviews
+# res = f.analizar_reviews(lista[0])
+# print(res)
+
+# ALERTAS
+res = f.generar_alertas(lista)
+print(res)
