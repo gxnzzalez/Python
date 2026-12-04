@@ -17,4 +17,13 @@ from servidores import SERVIDORES
 #resumen = f.calcular_resumen(SERVIDORES)
 #print(resumen)
 
-f.mostrar_resumen(SERVIDORES)
+#f.mostrar_resumen(SERVIDORES)
+
+#f.mostrar_servicios(SERVIDORES[0])
+
+#f.mostrar_servicios_empresa(SERVIDORES)
+
+# conteo = f.contar_servicios_inactivos(SERVIDORES)
+# print("Servicios inactivos en servidores encendidos:", conteo)
+
+f.cambiar_estado(SERVIDORES, 102, 'apagado')
