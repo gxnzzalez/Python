@@ -172,10 +172,32 @@ def cambiar_estado(servidores, identificador, nuevo_estado):
                 print("Servidor",x['id'], "no se puede cambiar")
             return
 
-    print("No se ha encontrado el servidor:", identificador)
+    raise ValueError("No existe un servidor con ese ID.")
+
 
 def cambiar_servicio(servidores, identificador, nombre_servicio, nuevo_estado):
     """Simula un cambio entre 'activo' e 'inactivo'."""
+
+    if nuevo_estado not in ['activo', 'inactivo']:
+        raise ValueError("Estado de servicio no válido.")
+
+    for x in servidores:
+        if identificador == x['id']:
+
+            if x['estado'] != 'encendido':
+                raise ValueError("El servidor debe estar encendido.")
+
+            servicios = x.get('servicios', {})
+
+            if nombre_servicio in servicios:
+                servicios[nombre_servicio] = nuevo_estado
+                print("Servicio:", nombre_servicio, "-", nuevo_estado)
+                return
+
+            raise ValueError("No existe ese servicio en el servidor.")
+
+    raise ValueError("No existe un servidor con ese ID.")
+
 
 # APARTADO08
 

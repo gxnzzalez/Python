@@ -26,4 +26,8 @@ from servidores import SERVIDORES
 # conteo = f.contar_servicios_inactivos(SERVIDORES)
 # print("Servicios inactivos en servidores encendidos:", conteo)
 
-f.cambiar_estado(SERVIDORES, 102, 'apagado')
+#f.cambiar_estado(SERVIDORES, 101, 'encendido')
+try:
+    f.cambiar_servicio(SERVIDORES, 101, 'ssh', 'inactivo')
+except ValueError as e:
+    print(f"Error:{e}")
