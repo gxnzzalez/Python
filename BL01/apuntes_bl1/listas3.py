@@ -17,7 +17,9 @@ edades.insert(1, 44)
 print("edades tras edades.insert(1,44):", edades)
 
 # Borrar un elemento
-eliminado = edades.pop() 
+for x in edades:
+    if x == 2:
+        eliminado = edades.pop(x) 
 print("edades tras eliminado = edades.pop()", edades)
 print("eliminado:", eliminado )
 
