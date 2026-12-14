@@ -1,0 +1,3 @@
+[Sergio]: Testeando cosicas
+[Gonzalez]: Sigo testeando
+[Partida]: Prueba con errores
